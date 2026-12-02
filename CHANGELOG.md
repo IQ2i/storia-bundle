@@ -9,6 +9,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ### Fixed
 
 - The `error` variant of a form view, and a variant with `with_errors: true`, show the "Error message" error again. The error was added before the form was submitted, and the submission cleared it.
+- `storia:test` shows the diff of a snapshot mismatch with sebastian/diff 9, which removed `UnifiedDiffOutputBuilder`. The diff now uses `StrictUnifiedDiffOutputBuilder`, available since sebastian/diff 3.
 
 ## [0.7.0] - 2026-11-03
 

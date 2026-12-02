@@ -114,6 +114,7 @@ class TestCommandTest extends KernelTestCase
 
         $this->assertSame(1, $exitCode);
         $this->assertStringContainsString('≠ components/badge:default', $tester->getDisplay());
+        $this->assertStringContainsString("--- snapshot\n+++ rendered\n@@ ", $tester->getDisplay());
         $this->assertStringContainsString('-<span>outdated</span>', $tester->getDisplay());
         $this->assertStringContainsString('1 failed', $tester->getDisplay());
         $this->assertStringEqualsFile($this->snapshotDir.'/components/badge/default.html', "<span>outdated</span>\n");
