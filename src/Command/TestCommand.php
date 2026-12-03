@@ -18,7 +18,7 @@ use IQ2i\StoriaBundle\Test\Snapshot\SnapshotStore;
 use IQ2i\StoriaBundle\Test\VariantRunner;
 use IQ2i\StoriaBundle\View\Dto\View;
 use SebastianBergmann\Diff\Differ;
-use SebastianBergmann\Diff\Output\UnifiedDiffOutputBuilder;
+use SebastianBergmann\Diff\Output\StrictUnifiedDiffOutputBuilder;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Formatter\OutputFormatter;
@@ -165,7 +165,7 @@ final class TestCommand extends Command
             return '    Run with --update to accept the new rendering.';
         }
 
-        $diff = (new Differ(new UnifiedDiffOutputBuilder("--- snapshot\n+++ rendered\n")))->diff($expected, $actual);
+        $diff = (new Differ(new StrictUnifiedDiffOutputBuilder(['fromFile' => 'snapshot', 'toFile' => 'rendered'])))->diff($expected, $actual);
 
         return rtrim(OutputFormatter::escape($diff));
     }
